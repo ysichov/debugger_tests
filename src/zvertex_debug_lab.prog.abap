@@ -1,3 +1,22 @@
+*&---------------------------------------------------------------------*
+*& Report ZVERTEX_DEBUG_LAB
+*&---------------------------------------------------------------------*
+*& VERTEX debugger demo: runs the freight price calculation for one
+*& scenario and writes the returned amount and currency.
+*&
+*& The report is deliberately thin. The engine lives in ZCL_CALC_FACADE
+*& (data provider, pricing strategy, configurable modifier pipeline).
+*& Runtime values come from the ZLOG_* Customizing tables, prepared by
+*& the setup report for the same scenario.
+*&
+*& Scenarios:
+*&   CLEAN     - no defect
+*&   PRECISION - fuel rate rounded before multiplication (ZCL_MOD_FUEL)
+*&   STATE     - shipment Customizing marks cargo hazardous
+*&               (ZCL_MOD_HAZARD)
+*&   PIPELINE  - Customizing executes VAT before discount
+*&   MULTI     - all three defects together
+*&---------------------------------------------------------------------*
 REPORT zvertex_debug_lab.
 
 PARAMETERS p_clean RADIOBUTTON GROUP sc DEFAULT 'X'.
